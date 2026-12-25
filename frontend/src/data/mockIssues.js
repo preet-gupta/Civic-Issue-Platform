@@ -1,0 +1,282 @@
+/**
+ * Mock civic issues matching the exact MongoDB `issues` schema planned for Meeting 2.
+ * Swapping to the real REST API will keep every React component unchanged.
+ */
+const hoursAgo = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString();
+
+export const MOCK_ISSUES = [
+  {
+    _id: 'iss-1001',
+    title: 'Large pothole damaging vehicles near Connaught Place Outer Circle',
+    description:
+      'A deep pothole roughly 3 feet wide has formed on the outer lane near Gate 4. Two-wheelers and autos are swerving dangerously during evening rush hour, creating a serious accident risk.',
+    category: 'Roads & Potholes',
+    status: 'In Progress',
+    department: 'Public Works (Roads)',
+    location: {
+      address: 'Connaught Place Outer Circle, Gate 4, New Delhi',
+      lat: 28.6315,
+      lng: 77.2167,
+    },
+    imageUrl: '/images/issue-pothole.svg',
+    resolutionImageUrl: null,
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    upvotes: ['usr-citizen-01', 'usr-citizen-02', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3'],
+    upvoteCount: 5,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Issue submitted by citizen with photo evidence and GPS pin.',
+        updatedBy: 'Preet Sharma',
+        updatedAt: hoursAgo(96),
+      },
+      {
+        status: 'In Progress',
+        remark: 'Assigned to Public Works maintenance crew. Asphalt patch work scheduled.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(38),
+      },
+    ],
+    createdAt: hoursAgo(96),
+    updatedAt: hoursAgo(38),
+  },
+  {
+    _id: 'iss-1002',
+    title: 'Continuous potable water pipeline leak on Lajpat Nagar Main Road',
+    description:
+      'Clean drinking water has been gushing out from an underground joint opposite the central market bus stop for the past two days, wasting thousands of litres and flooding the footpath.',
+    category: 'Water Supply',
+    status: 'Reported',
+    department: 'Unassigned',
+    location: {
+      address: 'Lajpat Nagar II, Near Central Market Bus Stop',
+      lat: 28.5677,
+      lng: 77.2433,
+    },
+    imageUrl: '/images/issue-water.svg',
+    resolutionImageUrl: null,
+    reportedBy: { _id: 'usr-citizen-02', name: 'Ananya Verma', email: 'ananya@civicpulse.in' },
+    upvotes: ['usr-citizen-02', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3', 'usr-ext-4', 'usr-ext-5', 'usr-ext-6'],
+    upvoteCount: 7,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Reported with urgent water wastage concern.',
+        updatedBy: 'Ananya Verma',
+        updatedAt: hoursAgo(22),
+      },
+    ],
+    createdAt: hoursAgo(22),
+    updatedAt: hoursAgo(22),
+  },
+  {
+    _id: 'iss-1003',
+    title: 'Five consecutive streetlights out along Karol Bagh Park Lane',
+    description:
+      'The entire stretch from the metro exit to the community park has been pitch dark since last week. Elderly residents and commuters feel unsafe walking after 7 PM.',
+    category: 'Streetlight / Electricity',
+    status: 'Resolved',
+    department: 'Electrical Department',
+    location: {
+      address: 'Ajmal Khan Park Lane, Karol Bagh',
+      lat: 28.6519,
+      lng: 77.1909,
+    },
+    imageUrl: '/images/issue-streetlight.svg',
+    resolutionImageUrl: '/images/issue-resolved.svg',
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    upvotes: ['usr-citizen-01', 'usr-citizen-02', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3', 'usr-ext-4'],
+    upvoteCount: 6,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Five LED poles unresponsive after evening timer switch.',
+        updatedBy: 'Preet Sharma',
+        updatedAt: hoursAgo(180),
+      },
+      {
+        status: 'In Progress',
+        remark: 'Feeder box fault identified; electrical team replacing damaged relay.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(110),
+      },
+      {
+        status: 'Resolved',
+        remark: 'Relay replaced and all 5 LED streetlights tested operational at dusk.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(46),
+      },
+    ],
+    createdAt: hoursAgo(180),
+    updatedAt: hoursAgo(46),
+  },
+  {
+    _id: 'iss-1004',
+    title: 'Overflowing garbage dump attracting stray animals near Saket Block D',
+    description:
+      'The community waste collection point has not been cleared in four days. Garbage has spilled across half the lane and foul odour is reaching nearby homes and a primary school.',
+    category: 'Garbage & Sanitation',
+    status: 'In Progress',
+    department: 'Sanitation & Waste',
+    location: {
+      address: 'Saket Block D, Behind Community Hall',
+      lat: 28.5245,
+      lng: 77.2066,
+    },
+    imageUrl: '/images/issue-garbage.svg',
+    resolutionImageUrl: null,
+    reportedBy: { _id: 'usr-citizen-02', name: 'Ananya Verma', email: 'ananya@civicpulse.in' },
+    upvotes: ['usr-citizen-02', 'usr-ext-1', 'usr-ext-2'],
+    upvoteCount: 3,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Waste bin overflowing onto road.',
+        updatedBy: 'Ananya Verma',
+        updatedAt: hoursAgo(50),
+      },
+      {
+        status: 'In Progress',
+        remark: 'Compactor truck dispatched for morning clearance drive.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(12),
+      },
+    ],
+    createdAt: hoursAgo(50),
+    updatedAt: hoursAgo(12),
+  },
+  {
+    _id: 'iss-1005',
+    title: 'Blocked stormwater drain causing waterlogging outside Rajendra Place',
+    description:
+      'Plastic waste and silt have completely choked the roadside grate. Even brief rainfall causes knee-deep water accumulation blocking office entrance ramps.',
+    category: 'Drainage',
+    status: 'Reported',
+    department: 'Unassigned',
+    location: {
+      address: 'Rajendra Place Metro Gate 2, Pusa Road',
+      lat: 28.6425,
+      lng: 77.1783,
+    },
+    imageUrl: '/images/issue-drainage.svg',
+    resolutionImageUrl: null,
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    upvotes: ['usr-citizen-01', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3'],
+    upvoteCount: 4,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Drain grate choked with debris; urgent desilting needed.',
+        updatedBy: 'Preet Sharma',
+        updatedAt: hoursAgo(14),
+      },
+    ],
+    createdAt: hoursAgo(14),
+    updatedAt: hoursAgo(14),
+  },
+  {
+    _id: 'iss-1006',
+    title: 'Broken footpath tiles near AIIMS subway entrance',
+    description:
+      'Several concrete kerb stones and tactile tiles are dislodged right at the pedestrian subway steps, posing a tripping hazard for hospital visitors and wheelchair users.',
+    category: 'Roads & Potholes',
+    status: 'Resolved',
+    department: 'Public Works (Roads)',
+    location: {
+      address: 'AIIMS Flyover Pedestrian Subway, Ring Road',
+      lat: 28.5672,
+      lng: 77.21,
+    },
+    imageUrl: '/images/issue-pothole.svg',
+    resolutionImageUrl: '/images/issue-resolved.svg',
+    reportedBy: { _id: 'usr-citizen-02', name: 'Ananya Verma', email: 'ananya@civicpulse.in' },
+    upvotes: ['usr-citizen-01', 'usr-citizen-02', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3', 'usr-ext-4', 'usr-ext-5', 'usr-ext-6'],
+    upvoteCount: 8,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Footpath tiles damaged at subway steps.',
+        updatedBy: 'Ananya Verma',
+        updatedAt: hoursAgo(240),
+      },
+      {
+        status: 'In Progress',
+        remark: 'Masonry team started relaying concrete blocks and tactile strips.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(140),
+      },
+      {
+        status: 'Resolved',
+        remark: 'Footpath restored and ramp leveled for accessibility.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(72),
+      },
+    ],
+    createdAt: hoursAgo(240),
+    updatedAt: hoursAgo(72),
+  },
+  {
+    _id: 'iss-1007',
+    title: 'Abandoned signboard leaning dangerously over bicycle lane',
+    description:
+      'An old metal commercial banner frame near the traffic signal has rusted at the base and is tilting over the dedicated cycling lane during windy conditions.',
+    category: 'Other',
+    status: 'Rejected',
+    department: 'Municipal Administration',
+    location: {
+      address: 'Chanakyapuri, Shanti Path Crossing',
+      lat: 28.5975,
+      lng: 77.1856,
+    },
+    imageUrl: '/images/issue-other.svg',
+    resolutionImageUrl: null,
+    reportedBy: { _id: 'usr-citizen-02', name: 'Ananya Verma', email: 'ananya@civicpulse.in' },
+    upvotes: ['usr-citizen-02'],
+    upvoteCount: 1,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Tilted signboard near cycle track.',
+        updatedBy: 'Ananya Verma',
+        updatedAt: hoursAgo(120),
+      },
+      {
+        status: 'Rejected',
+        remark: 'Duplicate of existing NDMC estate maintenance ticket #4412; escalated directly under private premises notice.',
+        updatedBy: 'Rajesh Kulkarni',
+        updatedAt: hoursAgo(84),
+      },
+    ],
+    createdAt: hoursAgo(120),
+    updatedAt: hoursAgo(84),
+  },
+  {
+    _id: 'iss-1008',
+    title: 'Irregular low water pressure in Mayur Vihar Phase 1 pockets',
+    description:
+      'Morning supply between 6 AM and 8 AM has dropped to a trickle on upper floors since the new booster line work began nearby.',
+    category: 'Water Supply',
+    status: 'Reported',
+    department: 'Water Supply Board',
+    location: {
+      address: 'Mayur Vihar Phase 1, Pocket 3',
+      lat: 28.6091,
+      lng: 77.2945,
+    },
+    imageUrl: '/images/issue-water.svg',
+    resolutionImageUrl: null,
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    upvotes: ['usr-citizen-01', 'usr-ext-1'],
+    upvoteCount: 2,
+    statusHistory: [
+      {
+        status: 'Reported',
+        remark: 'Low morning supply pressure reported by Pocket 3 residents.',
+        updatedBy: 'Preet Sharma',
+        updatedAt: hoursAgo(6),
+      },
+    ],
+    createdAt: hoursAgo(6),
+    updatedAt: hoursAgo(6),
+  },
+];
