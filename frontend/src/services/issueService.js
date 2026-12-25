@@ -16,7 +16,7 @@ import { DEFAULT_ISSUE_IMAGE } from '../utils/constants';
  *   GET    /api/admin/stats
  */
 
-const ISSUES_KEY = 'civicpulse_issues_v1';
+const ISSUES_KEY = 'civicpulse_issues_v2';
 
 const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms));
 

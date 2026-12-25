@@ -62,7 +62,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>© 2026 CivicPulse. Built by Preet.</p>
+          <p>© 2026 CivicPulse. Built by Preet Gupta.</p>
           <p>Demo data persists in your browser via localStorage until backend integration.</p>
         </div>
       </div>

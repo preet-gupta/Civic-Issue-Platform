@@ -157,7 +157,7 @@ civic-issue-platform/
   - `formatDate(iso)` → `"25 Dec 2026"` (`en-IN` locale)
   - `formatDateTime(iso)` → date + time for timeline entries
   - `formatRelativeTime(iso)` → `"Just now"`, `"15m ago"`, `"6h ago"`, `"4d ago"`, or falls back to date after 30 days
-  - `getInitials(name)` → `"Preet Sharma"` → `"PS"` for the Navbar avatar circle
+  - `getInitials(name)` → `"Preet Gupta"` → `"PG"` for the Navbar avatar circle
 - **`validators.js`**:
   - `validateLogin` — valid email format, password ≥ 6 chars
   - `validateSignup` — adds name ≥ 2 chars and `password === confirmPassword`
@@ -179,13 +179,13 @@ civic-issue-platform/
   - `createdAt`, `updatedAt`
   - Uses relative timestamps (`hoursAgo(n)`) so issues always look fresh whenever you open the demo.
 - **`authService.js`**:
-  - Uses two `localStorage` keys: `civicpulse_users_v1` (registered users) and `civicpulse_session_v1` (active logged-in session).
+  - Uses two `localStorage` keys: `civicpulse_users_v2` (registered users) and `civicpulse_session_v2` (active logged-in session).
   - `login(email, password)`: finds matching user, strips password via `sanitizeUser()`, stores `{ user, token: 'mock-jwt-<id>' }`, returns session.
   - `signup({ name, email, password })`: checks duplicate email, appends new user with `role: 'user'`, auto-logs them in.
   - `getStoredSession()` & `logout()`: reads/clears active session.
   - Includes a small `delay()` (250–350 ms) so loading/disabled button states behave just like a real backend!
 - **`issueService.js`**:
-  - Uses `localStorage` key `civicpulse_issues_v1`.
+  - Uses `localStorage` key `civicpulse_issues_v2`.
   - Every method returns a **Promise** matching a real future REST endpoint:
     - `getAll({ search, category, status, sort })` → filters by keyword/category/status and sorts by `newest`, `oldest`, or `upvotes`.
     - `getById(id)` → returns single issue or throws `'Issue not found.'`.
