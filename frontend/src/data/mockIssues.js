@@ -20,14 +20,14 @@ export const MOCK_ISSUES = [
     },
     imageUrl: '/images/issue-pothole.svg',
     resolutionImageUrl: null,
-    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Gupta', email: 'citizen@civicpulse.in' },
     upvotes: ['usr-citizen-01', 'usr-citizen-02', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3'],
     upvoteCount: 5,
     statusHistory: [
       {
         status: 'Reported',
         remark: 'Issue submitted by citizen with photo evidence and GPS pin.',
-        updatedBy: 'Preet Sharma',
+        updatedBy: 'Preet Gupta',
         updatedAt: hoursAgo(96),
       },
       {
@@ -84,14 +84,14 @@ export const MOCK_ISSUES = [
     },
     imageUrl: '/images/issue-streetlight.svg',
     resolutionImageUrl: '/images/issue-resolved.svg',
-    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Gupta', email: 'citizen@civicpulse.in' },
     upvotes: ['usr-citizen-01', 'usr-citizen-02', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3', 'usr-ext-4'],
     upvoteCount: 6,
     statusHistory: [
       {
         status: 'Reported',
         remark: 'Five LED poles unresponsive after evening timer switch.',
-        updatedBy: 'Preet Sharma',
+        updatedBy: 'Preet Gupta',
         updatedAt: hoursAgo(180),
       },
       {
@@ -160,14 +160,14 @@ export const MOCK_ISSUES = [
     },
     imageUrl: '/images/issue-drainage.svg',
     resolutionImageUrl: null,
-    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Gupta', email: 'citizen@civicpulse.in' },
     upvotes: ['usr-citizen-01', 'usr-ext-1', 'usr-ext-2', 'usr-ext-3'],
     upvoteCount: 4,
     statusHistory: [
       {
         status: 'Reported',
         remark: 'Drain grate choked with debris; urgent desilting needed.',
-        updatedBy: 'Preet Sharma',
+        updatedBy: 'Preet Gupta',
         updatedAt: hoursAgo(14),
       },
     ],
@@ -265,14 +265,14 @@ export const MOCK_ISSUES = [
     },
     imageUrl: '/images/issue-water.svg',
     resolutionImageUrl: null,
-    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Sharma', email: 'citizen@civicpulse.in' },
+    reportedBy: { _id: 'usr-citizen-01', name: 'Preet Gupta', email: 'citizen@civicpulse.in' },
     upvotes: ['usr-citizen-01', 'usr-ext-1'],
     upvoteCount: 2,
     statusHistory: [
       {
         status: 'Reported',
         remark: 'Low morning supply pressure reported by Pocket 3 residents.',
-        updatedBy: 'Preet Sharma',
+        updatedBy: 'Preet Gupta',
         updatedAt: hoursAgo(6),
       },
     ],

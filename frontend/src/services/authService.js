@@ -9,8 +9,8 @@ import { MOCK_USERS } from '../data/mockUsers';
  *   GET  /api/auth/me
  */
 
-const USERS_KEY = 'civicpulse_users_v1';
-const SESSION_KEY = 'civicpulse_session_v1';
+const USERS_KEY = 'civicpulse_users_v2';
+const SESSION_KEY = 'civicpulse_session_v2';
 
 const delay = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms));
 

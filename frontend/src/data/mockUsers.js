@@ -6,7 +6,7 @@
 export const MOCK_USERS = [
   {
     _id: 'usr-citizen-01',
-    name: 'Preet Sharma',
+    name: 'Preet Gupta',
     email: 'citizen@civicpulse.in',
     password: 'password123',
     role: 'user',
