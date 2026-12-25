@@ -67,8 +67,25 @@ export default function AdminDashboardPage() {
   }, [search, statusFilter, categoryFilter]);
 
   useEffect(() => {
-    loadAll();
-  }, [loadAll]);
+    let active = true;
+    Promise.all([
+      issueService.getAll({
+        search,
+        status: statusFilter,
+        category: categoryFilter,
+        sort: 'newest',
+      }),
+      issueService.getStats(),
+    ]).then(([list, statData]) => {
+      if (!active) return;
+      setIssues(list);
+      setStats(statData);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [search, statusFilter, categoryFilter]);
 
   const handleStatusSave = async (issueId, payload) => {
     await issueService.updateStatus(issueId, payload, user);

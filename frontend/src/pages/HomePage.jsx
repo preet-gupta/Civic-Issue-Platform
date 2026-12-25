@@ -46,7 +46,18 @@ export default function HomePage() {
   };
 
   useEffect(() => {
-    loadData();
+    let active = true;
+    Promise.all([
+      issueService.getStats(),
+      issueService.getAll({ sort: 'upvotes' }),
+    ]).then(([statData, issues]) => {
+      if (!active) return;
+      setStats(statData);
+      setRecentIssues(issues.slice(0, 3));
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleUpvote = async (issueId) => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -28,19 +28,17 @@ export default function CitizenDashboardPage() {
   const [filterStatus, setFilterStatus] = useState('All');
   const [loading, setLoading] = useState(true);
 
-  const loadMyIssues = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await issueService.getByUser(user._id);
-      setIssues(data);
-    } finally {
-      setLoading(false);
-    }
-  }, [user._id]);
-
   useEffect(() => {
-    loadMyIssues();
-  }, [loadMyIssues]);
+    let active = true;
+    issueService.getByUser(user._id).then((data) => {
+      if (!active) return;
+      setIssues(data);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [user._id]);
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this pending report?')) return;

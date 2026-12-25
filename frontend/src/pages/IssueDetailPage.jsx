@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -31,21 +31,24 @@ export default function IssueDetailPage() {
   const [loading, setLoading] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
 
-  const loadIssue = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await issueService.getById(id);
-      setIssue(data);
-    } catch {
-      setIssue(null);
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
   useEffect(() => {
-    loadIssue();
-  }, [loadIssue]);
+    let active = true;
+    issueService
+      .getById(id)
+      .then((data) => {
+        if (!active) return;
+        setIssue(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!active) return;
+        setIssue(null);
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   const handleUpvote = async () => {
     if (!isAuthenticated) {

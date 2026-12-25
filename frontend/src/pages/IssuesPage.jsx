@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PlusCircle, SearchX } from 'lucide-react';
 import { issueService } from '../services/issueService';
@@ -22,21 +22,24 @@ export default function IssuesPage() {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchIssues = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await issueService.getAll({ search, category, status, sort });
-      setIssues(data);
-    } catch (err) {
-      showToast(err.message || 'Failed to load issues.', 'error');
-    } finally {
-      setLoading(false);
-    }
-  }, [search, category, status, sort, showToast]);
-
   useEffect(() => {
-    fetchIssues();
-  }, [fetchIssues]);
+    let active = true;
+    issueService
+      .getAll({ search, category, status, sort })
+      .then((data) => {
+        if (!active) return;
+        setIssues(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        showToast(err.message || 'Failed to load issues.', 'error');
+        setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [search, category, status, sort, showToast]);
 
   // Keep URL query parameters synchronized with active filters
   useEffect(() => {
