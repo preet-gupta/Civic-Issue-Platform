@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="400" cy="230" r="135" fill="#14b8a6" opacity="0.16"/>
+  <path d="M400 135 C345 135 300 180 300 235 C300 310 400 385 400 385 C400 385 500 310 500 235 C500 180 455 135 400 135Z" fill="#ccfbf1" fill-opacity="0.9"/>
+  <circle cx="400" cy="232" r="36" fill="#0f766e"/>
+  <rect x="28" y="28" width="150" height="38" rx="19" fill="#0f172a" fill-opacity="0.72"/>
+  <circle cx="52" cy="47" r="6" fill="#14b8a6"/>
+  <text x="68" y="52" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Civic Issue</text>
+</svg>
